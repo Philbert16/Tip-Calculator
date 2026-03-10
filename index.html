@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full">
+        <h1 class="text-2xl font-bold text-center mb-6">Tip Calculator</h1>
+
+        <div class="mb-4">
+            <label for="bill" class="block text-sm font-medium text-gray-700">Bill Amount ($)</label>
+            <input type="number" id="bill"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="0.00">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">Tip Percentage</label>
+            <div class="mt-1 grid grid-cols-4 gap-2">
+                <button class="tip-btn bg-gray-200 hover:bg-gray-300 px-3 py-2 rounded-md text-sm"
+                    data-tip="5">5%</button>
+                <button class="tip-btn bg-gray-200 hover:bg-gray-300 px-3 py-2 rounded-md text-sm"
+                    data-tip="10">10%</button>
+                <button class="tip-btn bg-gray-200 hover:bg-gray-300 px-3 py-2 rounded-md text-sm"
+                    data-tip="15">15%</button>
+                <button class="tip-btn bg-gray-200 hover:bg-gray-300 px-3 py-2 rounded-md text-sm"
+                    data-tip="20">20%</button>
+            </div>
+            <input type="number" id="custom-tip"
+                class="mt-2 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="Custom %">
+        </div>
+
+        <div class="mb-4">
+            <label for="people" class="block text-sm font-medium text-gray-700">Number of People</label>
+            <input type="number" id="people"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="1" min="1">
+        </div>
+
+        <div class="bg-gray-50 p-4 rounded-md">
+            <div class="flex justify-between mb-2">
+                <span>Tip Amount:</span>
+                <span id="tip-amount">$0.00</span>
+            </div>
+            <div class="flex justify-between mb-2">
+                <span>Total Amount:</span>
+                <span id="total-amount">$0.00</span>
+            </div>
+            <div class="flex justify-between mb-2">
+                <span>Tip per Person:</span>
+                <span id="tip-per-person">$0.00</span>
+            </div>
+            <div class="flex justify-between">
+                <span>Total per Person:</span>
+                <span id="total-per-person">$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tbillInpu = document.getElementById('bill');
+        const customTipInput = document.getElementById('custom-tip');
+        const peopleInput = document.getElementById('people');
+        const tipButtons = document.querySelectorAll('.tip-btn');
+        const tipAmountEl = document.getElementById('tip-amount');
+        const totalAmountEl = document.getElementById('total-amount');
+        const tipPerPersonEl = document.getElementById('tip-per-person');
+        const totalPerPersonEl = document.getElementById('total-per-person');
+
+        let tipPercentage = 0;
+
+        function calculate() {
+            const bill = parseFloat(billInput.value) || 0;
+            const people = parseInt(peopleInput.value) || 1;
+            const tip = (bill * tipPercentage) / 100;
+            const total = bill + tip;
+            const tipPerPerson = tip / people;
+            const totalPerPerson = total / people;
+
+            tipAmountEl.textContent = `$${tip.toFixed(2)}`;
+            totalAmountEl.textContent = `$${total.toFixed(2)}`;
+            tipPerPersonEl.textContent = `$${tipPerPerson.toFixed(2)}`;
+            totalPerPersonEl.textContent = `$${totalPerPerson.toFixed(2)}`;
+        }
+
+        tipButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tipPercentage = parseFloat(button.dataset.tip);
+                customTipInput.value = '';
+                calculate();
+            });
+        });
+
+        customTipInput.addEventListener('input', () => {
+            tipPercentage = parseFloat(customTipInput.value) || 0;
+            calculate();
+        });
+
+        billInput.addEventListener('input', calculate);
+        peopleInput.addEventListener('input', calculate);
+    </script>
+</body>
+
+</html>
